@@ -1,0 +1,13 @@
+mypreprocessor : my_preprocessor.o comment.o macro.o file_including.o
+	cc  my_preprocessor.o comment.o macro.o file_including.o -o exe
+my_preprocessor.o:my_preprocessor.c
+	cc -c my_preprocessor.c
+comment.o:comment.c
+	cc -c comment.c
+macro.o:macro.c
+	cc -c macro.c
+file_including.o:file_including.c
+	cc -c file_including.c
+clear:
+	@echo "Cleaning up....."
+	@rm -rv *.o
